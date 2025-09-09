@@ -1,30 +1,63 @@
 @import "tailwindcss";
 @import "highlight.js/styles/github-dark.css";
 
-@keyframes blob-move-centered {
-  0% {
-    background-position: 40% 50%, 60% 50%;
-  }
-  25% {
-    background-position: 52% 60%, 48% 55%;
-  }
-  50% {
-    background-position: 60% 50%, 45% 45%;
-  }
-  75% {
-    background-position: 50% 45%, 55% 40%;
-  }
-  100% {
-    background-position: 40% 50%, 60% 50%;
-  }
+/* ---------- Site tokens ---------- */
+:root {
+  --site-bg: #060606;
+  --site-red: #a00101;
+  --site-red-text: #f2b6b6; /* light red for accents */
+  --site-soft-white: #e5e7eb; /* softened white for body text */
 }
 
-.animate-blob-centered {
-  /* Smaller canvas + centered drift = no “scanner” edges */
-  background-size: 180% 180%, 140% 140%;
-  animation: blob-move-centered 10s ease-in-out infinite;
+/* ---------- Reusable effects (no component styles here) ---------- */
+
+/* Big red aura on hover (outer glow only) */
+.glow-red-hover {
+  transition: box-shadow 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+.glow-red-hover:hover {
+  box-shadow: 0 0 30px rgba(160, 1, 1, 0.95), 0 0 60px rgba(160, 1, 1, 0.6),
+    0 0 90px rgba(160, 1, 1, 0.45);
 }
 
+/* Inner + outer red glow on hover */
+.glow-red-both-hover {
+  transition: box-shadow 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+.glow-red-both-hover:hover {
+  box-shadow: inset 0 0 10px rgba(160, 1, 1, 0.5),
+    0 0 30px rgba(160, 1, 1, 0.95), 0 0 60px rgba(160, 1, 1, 0.6),
+    0 0 90px rgba(160, 1, 1, 0.4);
+}
+
+/* Same effect but also active when a <details> element is open */
+.glow-red-both-open {
+  transition: box-shadow 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+.glow-red-both-open:hover,
+.glow-red-both-open[open] {
+  box-shadow: inset 0 0 10px rgba(160, 1, 1, 0.5),
+    0 0 30px rgba(160, 1, 1, 0.95), 0 0 60px rgba(160, 1, 1, 0.6),
+    0 0 90px rgba(160, 1, 1, 0.4);
+}
+
+/* Gentle “lift” */
+.float-scale-102 {
+  transition: transform 300ms ease;
+}
+.float-scale-102:hover {
+  transform: scale(1.02);
+}
+
+/* Red-tint hover background for subtle fills (useful for buttons/pills) */
+.hover-tint-red {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.hover-tint-red:hover {
+  background-color: rgba(160, 1, 1, 0.15);
+}
+
+/* ---------- 3rd-party overrides ---------- */
 .hljs {
   background: transparent !important;
 }

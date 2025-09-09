@@ -1,4 +1,5 @@
 "use client";
+
 export default function FAQ() {
   const faqs = [
     {
@@ -22,48 +23,42 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="w-full bg-black text-white relative overflow-hidden py-16 md:py-24"
-      style={{
-        backgroundImage: `
-          radial-gradient(at 28% 45%, rgba(255,0,0,0.3) 0%, transparent 40%),
-          radial-gradient(at 72% 55%, rgba(139,0,0,0.35) 0%, transparent 40%)
-        `,
-      }}
+      className="w-full relative py-16 md:py-24 text-white"
+      style={{ backgroundColor: "var(--site-bg)" }}
     >
       <div className="mx-auto max-w-5xl px-4">
         <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
           Frequently Asked Questions
         </h2>
 
-        <div className="mx-auto mt-8 grid max-w-3xl gap-4">
+        <div className="mx-auto mt-8 grid max-w-3xl gap-6">
           {faqs.map((item) => (
             <details
               key={item.q}
-              className="group rounded-xl border border-red-500/80 p-4 open:bg-black/50
-                         transition-all duration-300
-                         hover:border-red-400 hover:bg-black/60
-                         hover:shadow-[0_0_25px_rgba(239,68,68,0.25)]
-                         focus-within:border-red-400 focus-within:shadow-[0_0_30px_rgba(239,68,68,0.35)]"
+              className="group rounded-xl border p-4 transition-all duration-300 glow-red-both-open"
+              style={{ borderColor: "var(--site-red)" }}
             >
               <summary
-                className="flex cursor-pointer list-none items-center justify-between font-medium
-                                   text-red-200 transition-colors duration-300
-                                   group-hover:text-red-100 group-open:text-red-100
-                                   focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50 rounded-lg px-1"
+                className="flex cursor-pointer list-none items-center justify-between font-medium rounded-lg px-1 transition-colors duration-300 group-hover:[&>span]:text-[var(--site-red-text)] group-open:[&>span]:text-[var(--site-red-text)] group-hover:[&>svg]:text-[var(--site-red-text)] group-open:[&>svg]:text-[var(--site-red-text)]"
+                style={{ color: "var(--site-soft-white)" }}
               >
                 <span>{item.q}</span>
                 <svg
-                  className="h-5 w-5 text-red-400 transition-all duration-300
-                             group-hover:text-red-300 group-open:rotate-180"
+                  className="h-5 w-5 transition-all duration-300 group-open:rotate-180"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
+                  style={{ color: "var(--site-soft-white)" }}
                 >
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </summary>
-              <p className="mt-2 text-sm text-gray-300 group-hover:text-gray-200 transition-colors duration-300">
+
+              <p
+                className="mt-2 text-sm transition-colors duration-300"
+                style={{ color: "var(--site-soft-white)" }}
+              >
                 {item.a}
               </p>
             </details>

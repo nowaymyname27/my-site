@@ -10,9 +10,13 @@
     }
   },
   {
-    "slug": "Soon!",
-    "title": "More To Come Soon!",
-    "blurb": "I Promise!",
-    "image": "/icons/tab_fox.svg"
+    "slug": "followingnyc",
+    "title": "FollowingNYC Website",
+    "blurb": "I built my first website for a client! Sharing the final result with their permission of course!",
+    "image": "/icons/Logo_FollowingNYC.png",
+    "tech": ["React", "Next.js", "Tailwind", "Sanity"],
+    "links": {
+      "code": "https://www.followingnyc.com/"
+    }
   }
 ]

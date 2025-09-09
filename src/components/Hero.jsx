@@ -13,7 +13,6 @@ function getRandomIndex(except = -1) {
 }
 
 export default function Improved() {
-  // Hydration-safe: deterministic first render, randomize after mount
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     setIdx(getRandomIndex());
@@ -26,22 +25,23 @@ export default function Improved() {
   const snippet = snippets[idx] ?? { id: "init", code: "", label: "" };
 
   return (
-    <section
-      className="relative overflow-hidden min-h-[75vh] flex items-center"
-      style={{
-        // Subtle red glow over global black body
-        backgroundImage: `
-          radial-gradient(at 18% 28%, rgba(239,68,68,0.22) 0%, transparent 42%),
-          radial-gradient(at 82% 72%, rgba(127,29,29,0.28) 0%, transparent 46%)
-        `,
-      }}
-    >
+    <section className="relative min-h-[75vh] flex items-center">
       <div className="mx-auto max-w-7xl px-6 py-16 w-full">
-        <div className="grid gap-12 md:grid-cols-2 lg:flex lg:items-start lg:gap-12">
-          {/* Left column (fixed width on lg) */}
-          <div className="lg:basis-[32rem] lg:shrink-0">
-            <span className="inline-flex items-center gap-2 rounded-full border border-red-500 bg-black/30 px-4 py-1.5 text-sm font-medium text-red-200">
-              <span className="inline-block h-2 w-2 rounded-full bg-red-500" />
+        {/* 1:2 layout so code takes ~66% */}
+        <div className="grid gap-12 md:grid-cols-[1fr_2fr] items-start">
+          {/* Left column (about/me copy) */}
+          <div className="max-w-xl">
+            <span
+              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium"
+              style={{
+                border: `1px solid var(--site-red)`,
+                color: `var(--site-red-text)`,
+              }}
+            >
+              <span
+                className="inline-block h-2 w-2 rounded-full animate-pulse"
+                style={{ backgroundColor: "var(--site-red)" }}
+              />
               Built with: React, Next.js and Tailwind
             </span>
 
@@ -49,14 +49,18 @@ export default function Improved() {
               Developer & Designer
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg text-gray-200 md:text-xl">
+            <p
+              className="mt-6 text-lg md:text-xl"
+              style={{ color: "var(--site-soft-white)" }}
+            >
               You can have all this talent at your company!
             </p>
 
             <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
               <a
                 href="/projects"
-                className="rounded-2xl bg-red-800 px-6 py-4 text-center text-base font-semibold text-white shadow-sm hover:bg-red-700"
+                className="rounded-2xl px-6 py-4 text-center text-base font-semibold text-white shadow-sm hover:opacity-90"
+                style={{ backgroundColor: "var(--site-red)" }}
               >
                 See Projects
               </a>
@@ -64,22 +68,33 @@ export default function Improved() {
                 href="/files/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-2xl border border-red-500 px-6 py-4 text-center text-base font-semibold text-red-200 hover:bg-red-900/30"
+                className="rounded-2xl px-6 py-4 text-center text-base font-semibold transition-colors"
+                style={{
+                  border: `1px solid var(--site-red)`,
+                  color: `var(--site-red-text)`,
+                }}
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.backgroundColor =
+                    "rgba(160, 1, 1, 0.15)")
+                }
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.backgroundColor = "transparent")
+                }
               >
                 Resume
               </a>
             </div>
           </div>
 
-          {/* Right column (expands; bleeds to edge via -mr-6) */}
-          <div className="min-w-0 flex-1 -mr-6">
-            <AutoHeight>
+          {/* Right column (code preview ~2/3, taller) */}
+          <div className="min-w-0 md:min-h-[500px] flex">
+            <AutoHeight className="flex-1">
               <CodePreview
                 key={snippet.id ?? idx}
                 code={snippet.code}
                 label={snippet.label}
                 onRefresh={refreshSnippet}
-                className="w-full"
+                className="w-full h-full"
               />
             </AutoHeight>
           </div>

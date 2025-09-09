@@ -1,21 +1,21 @@
-/* hljs-overrides.css */
-
+/* src/components/CodePreview/hljs-overrides.css */
 .hljs {
   background: transparent !important;
-  color: #e5e7eb; /* Tailwind gray-200 */
+  color: var(--site-soft-white); /* base code color */
 }
 
+/* Use your palette for emphasis */
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-literal,
 .hljs-section,
 .hljs-link {
-  color: #f472b6; /* pink-400 */
+  color: #b24bda; /* light red accent */
 }
 
 .hljs-function .hljs-title,
 .hljs-title.function_ {
-  color: #60a5fa; /* blue-400 */
+  color: #93c5fd; /* blue-300 for readability against dark bg */
 }
 
 .hljs-string,

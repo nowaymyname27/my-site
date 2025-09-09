@@ -11,10 +11,10 @@ const skills = [
 
 export default function Built() {
   return (
-    <section className=" bg-black">
+    <section className="bg-[var(--site-bg)]">
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <p className="text-center text-xs uppercase tracking-wider text-gray-50">
-          Skills & Tools
+        <p className="text-center text-xs uppercase tracking-wider text-white">
+          Skills &amp; Tools
         </p>
         <div className="mt-5 grid grid-cols-2 items-center gap-6 opacity-90 sm:grid-cols-3 md:grid-cols-6">
           {skills.map((skill) => (
@@ -29,7 +29,10 @@ export default function Built() {
                   className="max-h-full max-w-full"
                 />
               </div>
-              <span className="text-sm font-medium text-gray-50">
+              <span
+                className="text-sm font-medium"
+                style={{ color: "var(--site-soft-white)" }}
+              >
                 {skill.name}
               </span>
             </div>
